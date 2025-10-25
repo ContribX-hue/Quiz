@@ -44,7 +44,7 @@ export function QuestionCard({
   };
 
   const handleSubmit = () => {
-    if (selectedAnswers.length === 0) return;
+    if (selectedAnswers.length === 0 || submitted) return;
     setSubmitted(true);
     onAnswer(selectedAnswers);
   };
@@ -70,7 +70,7 @@ export function QuestionCard({
     return `${baseClasses} border-gray-200 bg-gray-50 opacity-60`;
   };
 
-  const levelColors = {
+  const levelColors: Record<string, string> = {
     beginner: 'text-blue-600',
     intermediate: 'text-blue-600',
     advanced: 'text-blue-700',
@@ -81,7 +81,7 @@ export function QuestionCard({
     <div className="max-w-4xl mx-auto bg-white rounded-xl shadow-lg p-8">
       <div className="mb-6">
         <div className="flex items-center justify-between mb-4">
-          <span className={`text-lg font-semibold capitalize ${levelColors[level as keyof typeof levelColors]}`}>
+          <span className={`text-lg font-semibold capitalize ${levelColors[level] || 'text-blue-600'}`}>
             {level} Level
           </span>
           <span className="text-gray-600 font-medium">
@@ -102,9 +102,9 @@ export function QuestionCard({
           <Info className="w-5 h-5 text-blue-500 mt-1 flex-shrink-0" />
           <div className="text-sm text-gray-600">
             {question.type === 'single' ? (
-              <span>Select <strong>one</strong> answer (○)</span>
+              <span>Select <strong>one</strong> answer</span>
             ) : (
-              <span>Select <strong>all that apply</strong> (☐)</span>
+              <span>Select <strong>all that apply</strong></span>
             )}
           </div>
         </div>
@@ -114,45 +114,48 @@ export function QuestionCard({
         </h2>
       </div>
 
-      <div className="space-y-3 mb-8">
+      <div className="space-y-3 mb-8" role="group" aria-label="Answer options">
         {question.options.map((option, index) => (
           <label
             key={index}
             className={getOptionClassName(index)}
             onClick={() => handleOptionChange(index)}
+            aria-disabled={submitted}
           >
-            <div className="flex items-center space-x-3">
+            <div className="flex items-center space-x-3 w-full">
               {question.type === 'single' ? (
-                <div className="relative">
+                <div className="relative flex-shrink-0">
                   <input
                     type="radio"
                     name={`question-${question.id}`}
                     checked={selectedAnswers.includes(index)}
-                    onChange={() => {}}
+                    onChange={() => handleOptionChange(index)}
                     className="w-5 h-5 text-blue-600"
                     disabled={submitted}
+                    aria-label={option}
                   />
                   {submitted && question.correctAnswers.includes(index) && (
-                    <CheckCircle className="absolute -top-1 -right-1 w-4 h-4 text-green-500" />
+                    <CheckCircle className="absolute -top-1 -right-1 w-4 h-4 text-green-500" aria-hidden="true" />
                   )}
                   {submitted && selectedAnswers.includes(index) && !question.correctAnswers.includes(index) && (
-                    <XCircle className="absolute -top-1 -right-1 w-4 h-4 text-red-500" />
+                    <XCircle className="absolute -top-1 -right-1 w-4 h-4 text-red-500" aria-hidden="true" />
                   )}
                 </div>
               ) : (
-                <div className="relative">
+                <div className="relative flex-shrink-0">
                   <input
                     type="checkbox"
                     checked={selectedAnswers.includes(index)}
-                    onChange={() => {}}
+                    onChange={() => handleOptionChange(index)}
                     className="w-5 h-5 text-blue-600 rounded"
                     disabled={submitted}
+                    aria-label={option}
                   />
                   {submitted && question.correctAnswers.includes(index) && (
-                    <CheckCircle className="absolute -top-1 -right-1 w-4 h-4 text-green-500" />
+                    <CheckCircle className="absolute -top-1 -right-1 w-4 h-4 text-green-500" aria-hidden="true" />
                   )}
                   {submitted && selectedAnswers.includes(index) && !question.correctAnswers.includes(index) && (
-                    <XCircle className="absolute -top-1 -right-1 w-4 h-4 text-red-500" />
+                    <XCircle className="absolute -top-1 -right-1 w-4 h-4 text-red-500" aria-hidden="true" />
                   )}
                 </div>
               )}
@@ -167,18 +170,23 @@ export function QuestionCard({
           onClick={handleSubmit}
           disabled={selectedAnswers.length === 0}
           className="w-full bg-blue-600 text-white py-4 px-6 rounded-lg font-semibold text-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+          aria-label="Submit your answer"
         >
           Submit Answer
         </button>
       ) : (
         <div className="space-y-4">
-          <div className={`p-4 rounded-lg flex items-center space-x-3 ${
-            isCorrect ? 'bg-blue-50 border border-blue-200' : 'bg-red-50 border border-red-200'
-          }`}>
+          <div 
+            className={`p-4 rounded-lg flex items-center space-x-3 ${
+              isCorrect ? 'bg-blue-50 border border-blue-200' : 'bg-red-50 border border-red-200'
+            }`}
+            role="alert"
+            aria-live="polite"
+          >
             {isCorrect ? (
-              <CheckCircle className="w-6 h-6 text-blue-600" />
+              <CheckCircle className="w-6 h-6 text-blue-600" aria-hidden="true" />
             ) : (
-              <XCircle className="w-6 h-6 text-red-600" />
+              <XCircle className="w-6 h-6 text-red-600" aria-hidden="true" />
             )}
             <span className={`font-semibold ${isCorrect ? 'text-blue-800' : 'text-red-800'}`}>
               {isCorrect ? 'Correct!' : 'Incorrect'}
@@ -186,7 +194,8 @@ export function QuestionCard({
           </div>
           
           {question.explanation && (
-            <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+            <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg" role="complementary">
+              <p className="text-blue-800 font-medium mb-1">Explanation:</p>
               <p className="text-blue-800">{question.explanation}</p>
             </div>
           )}
