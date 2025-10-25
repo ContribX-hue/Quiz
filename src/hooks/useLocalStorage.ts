@@ -47,7 +47,11 @@ export function useQuizProgress() {
         beginner: [],
         intermediate: [],
         advanced: [],
-        master: []
+        master: [],
+        'gk-kids': []
+        ,
+        cricket: [],
+        sports: []
       },
       completedLevels: [],
       totalScore: 0

@@ -88,8 +88,8 @@ export function Quiz({
   const progressPercentage = (correctAnswers / questions.length) * 100;
 
   return (
-    <div className="min-h-screen bg-gray-50 py-8 px-4">
-      <div className="max-w-4xl mx-auto">
+    <div className="min-h-screen py-8 px-4 text-white">
+      <div className="max-w-4xl mx-auto frosted-panel p-6 rounded-2xl shadow-lg text-white">
         {/* Header */}
         <div className="flex items-center justify-between mb-8">
           <button
@@ -109,16 +109,16 @@ export function Quiz({
           </button>
         </div>
 
-        {/* Progress Overview */}
-        <div className="bg-white rounded-xl shadow-sm p-6 mb-8">
+  {/* Progress Overview */}
+  <div className="bg-white/8 rounded-xl shadow-sm p-6 mb-8">
           <div className="flex items-center justify-between mb-4">
-            <h1 className="text-2xl font-bold text-gray-800 capitalize">{level} Level</h1>
-            <div className="text-gray-600">
+            <h1 className="text-2xl font-bold text-white capitalize">{level} Level</h1>
+            <div className="text-white/80">
               {correctAnswers} of {questions.length} correct ({totalAnswered} answered)
             </div>
           </div>
           
-          <div className="mb-2 text-sm text-gray-600">
+          <div className="mb-2 text-sm text-white/80">
             Complete all questions to finish this level
           </div>
           

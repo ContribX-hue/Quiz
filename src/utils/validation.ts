@@ -25,7 +25,7 @@ export function getScoreMessage(score: number, username: string): string {
 }
 
 export function getNextLevel(currentLevel: string): string | null {
-  const levels = ['beginner', 'intermediate', 'advanced', 'master'];
+  const levels = ['beginner', 'intermediate', 'advanced', 'master', 'gk-kids'];
   const currentIndex = levels.indexOf(currentLevel);
   return currentIndex < levels.length - 1 ? levels[currentIndex + 1] : null;
 }

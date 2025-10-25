@@ -255,4 +255,121 @@ export const questionData = {
       correctAnswers: [1]
     }
   ] as Question[]
+,
+  // Cricket quiz - suggested/sports category
+  cricket: [
+    {
+      id: 'c1',
+      text: 'How many players are there in a cricket team on the field?',
+      type: 'single',
+      options: ['9', '10', '11', '12'],
+      correctAnswers: [2]
+    },
+    {
+      id: 'c2',
+      text: 'Which of the following is NOT a way to get out in cricket?',
+      type: 'single',
+      options: ['Bowled', 'Stumped', 'Throw-out', 'Run out'],
+      correctAnswers: [2]
+    },
+    {
+      id: 'c3',
+      text: 'What is a duck in cricket?',
+      type: 'single',
+      options: ['Zero runs', 'One run', 'Two runs', 'A fielding position'],
+      correctAnswers: [0]
+    },
+    {
+      id: 'c4',
+      text: 'Which equipment is used by the bowler to throw the ball?',
+      type: 'single',
+      options: ['Bat', 'Ball', 'Helmet', 'Gloves'],
+      correctAnswers: [1]
+    },
+    {
+      id: 'c5',
+      text: 'Which format typically has 20 overs per side?',
+      type: 'single',
+      options: ['Test', 'ODI', 'T20', 'County'],
+      correctAnswers: [2]
+    }
+  ] as Question[],
+
+  sports: [
+    {
+      id: 's1',
+      text: 'How many players are there in a basketball team on the court?',
+      type: 'single',
+      options: ['5', '6', '7', '9'],
+      correctAnswers: [0]
+    },
+    {
+      id: 's2',
+      text: 'Which sport uses terms like “love” and “deuce”?',
+      type: 'single',
+      options: ['Badminton', 'Tennis', 'Squash', 'Table Tennis'],
+      correctAnswers: [1]
+    },
+    {
+      id: 's3',
+      text: 'In which sport would you perform a slam dunk?',
+      type: 'single',
+      options: ['Basketball', 'Volleyball', 'Handball', 'Netball'],
+      correctAnswers: [0]
+    },
+    {
+      id: 's4',
+      text: 'Which equipment is essential in ice hockey?',
+      type: 'single',
+      options: ['Puck', 'Shuttlecock', 'Ball', 'Quoit'],
+      correctAnswers: [0]
+    },
+    {
+      id: 's5',
+      text: 'Which country originated the sport of table tennis?',
+      type: 'single',
+      options: ['USA', 'China', 'England', 'Germany'],
+      correctAnswers: [2]
+    }
+  ] as Question[]
+,
+
+  // General Knowledge for Kids — simple, fun questions
+  'gk-kids': [
+    {
+      id: 'gk1',
+      text: 'Which planet is known as the Red Planet?',
+      type: 'single',
+      options: ['Earth', 'Mars', 'Jupiter', 'Venus'],
+      correctAnswers: [1]
+    },
+    {
+      id: 'gk2',
+      text: 'Which animal is known as the King of the Jungle?',
+      type: 'single',
+      options: ['Elephant', 'Tiger', 'Lion', 'Giraffe'],
+      correctAnswers: [2]
+    },
+    {
+      id: 'gk3',
+      text: 'What color do you get when you mix red and white?',
+      type: 'single',
+      options: ['Purple', 'Pink', 'Orange', 'Brown'],
+      correctAnswers: [1]
+    },
+    {
+      id: 'gk4',
+      text: 'Which of the following is a flying animal?',
+      type: 'multiple',
+      options: ['Penguin', 'Eagle', 'Ostrich', 'Bat'],
+      correctAnswers: [1, 3]
+    },
+    {
+      id: 'gk5',
+      text: 'How many legs does a spider have?',
+      type: 'single',
+      options: ['6', '8', '10', '12'],
+      correctAnswers: [1]
+    }
+  ] as Question[]
 };
