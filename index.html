@@ -1,13 +1,1018 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Comprehensive Progressive Quiz Application</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Progressive Programming Quiz 🚀</title>
+    <style>
+        /* =========================
+           GLOBAL SCROLLBAR SETTINGS
+           ========================= */
+        ::-webkit-scrollbar {
+            display: none;
+        }
+
+        html:hover::-webkit-scrollbar {
+            display: block;
+            width: 8px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent-color);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-color-secondary);
+        }
+
+        /* =========================
+           RESET & GLOBAL RULES
+           ========================= */
+        * {
+            box-sizing: border-box;
+            padding: 0;
+            margin: 0;
+            scroll-behavior: smooth;
+            transition: all 0.25s ease-in-out;
+        }
+
+        /* =========================
+           THEME VARIABLES
+           ========================= */
+        :root {
+            --app-width: 800px;
+            --accent-color: #6366f1;
+            --success-color: #10b981;
+            --error-color: #ef4444;
+            --bg: light-dark(hsl(240, 30%, 98%), hsl(240, 10%, 5%));
+            --bg-color-primary: light-dark(hsl(0, 0%, 100%), hsl(240, 10%, 8%));
+            --bg-color-secondary: light-dark(hsl(240, 20%, 96%), hsl(240, 10%, 12%));
+            --bg-color-tertiary: light-dark(hsl(240, 15%, 92%), hsl(240, 10%, 16%));
+            --border-radius-primary: 1.5rem;
+            --border-radius-secondary: 1rem;
+            --border-radius-tertiary: 0.5rem;
+        }
+
+        /* =========================
+           BODY & TYPOGRAPHY
+           ========================= */
+        body {
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+                'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            background-color: var(--bg);
+            color: light-dark(hsl(240, 10%, 10%), hsl(0, 0%, 90%));
+            animation: fadeIn 0.8s ease-in-out;
+            min-height: 100vh;
+        }
+
+        html {
+            color-scheme: light dark;
+            background-color: var(--bg);
+            scroll-behavior: smooth;
+        }
+
+        /* =========================
+           ANIMATIONS
+           ========================= */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes scaleUp {
+            from {
+                transform: scale(0.95);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.8;
+            }
+        }
+
+        /* =========================
+           LOADER STYLES
+           ========================= */
+        #loader {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            width: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 9999;
+        }
+
+        .loader-text {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            animation: pulse 2s infinite;
+        }
+
+        .loader-quote {
+            font-size: 1.2rem;
+            font-style: italic;
+            opacity: 0.9;
+            max-width: 600px;
+            text-align: center;
+            padding: 0 2rem;
+        }
+
+        /* =========================
+           APP CONTAINER
+           ========================= */
+        .app-container {
+            max-width: var(--app-width);
+            margin: 0 auto;
+            padding: 2rem;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* =========================
+           HEADER
+           ========================= */
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+            animation: slideUp 0.6s ease;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .header-subtitle {
+            font-size: 1.2rem;
+            color: light-dark(hsl(240, 10%, 50%), hsl(0, 0%, 70%));
+        }
+
+        /* =========================
+           LEVEL SELECTION
+           ========================= */
+        .level-selection {
+            animation: scaleUp 0.8s ease;
+        }
+
+        .level-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .level-card {
+            background-color: var(--bg-color-primary);
+            padding: 2rem;
+            border-radius: var(--border-radius-primary);
+            text-align: center;
+            cursor: pointer;
+            border: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .level-card:hover {
+            border-color: var(--accent-color);
+            box-shadow: 0 8px 25px rgba(99, 102, 241, 0.3);
+        }
+
+        .level-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .level-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .level-description {
+            font-size: 0.9rem;
+            color: light-dark(hsl(240, 10%, 50%), hsl(0, 0%, 70%));
+            margin-bottom: 0.5rem;
+        }
+
+        .level-languages {
+            font-size: 0.85rem;
+            color: var(--accent-color);
+            font-weight: 600;
+            margin-top: 0.8rem;
+        }
+
+        /* =========================
+           PROGRESS BAR
+           ========================= */
+        .progress-section {
+            background-color: var(--bg-color-primary);
+            padding: 1.5rem;
+            border-radius: var(--border-radius-secondary);
+            margin-bottom: 2rem;
+            animation: fadeIn 1s ease;
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .level-badge {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 2rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, var(--accent-color), #8b5cf6);
+            color: white;
+        }
+
+        .progress-bar {
+            height: 1rem;
+            background-color: var(--bg-color-secondary);
+            border-radius: 1rem;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 1rem;
+            transition: width 0.5s ease;
+        }
+
+        /* =========================
+           QUIZ CARD
+           ========================= */
+        .quiz-card {
+            background-color: var(--bg-color-primary);
+            padding: 2rem;
+            border-radius: var(--border-radius-primary);
+            box-shadow: 0 4px 20px light-dark(rgba(0,0,0,0.08), rgba(255,255,255,0.05));
+            animation: scaleUp 0.6s ease;
+            margin-bottom: 2rem;
+        }
+
+        .question-number {
+            font-size: 0.9rem;
+            color: var(--accent-color);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .question-text {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            line-height: 1.4;
+        }
+
+        .code-block {
+            background-color: var(--bg-color-secondary);
+            padding: 1rem;
+            border-radius: var(--border-radius-tertiary);
+            font-family: 'Courier New', monospace;
+            margin: 1rem 0;
+            overflow-x: auto;
+        }
+
+        .options-grid {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .option-button {
+            background-color: var(--bg-color-secondary);
+            border: 2px solid transparent;
+            padding: 1.2rem;
+            border-radius: var(--border-radius-secondary);
+            cursor: pointer;
+            font-size: 1rem;
+            text-align: left;
+            transition: all 0.3s ease;
+            color: inherit;
+            font-weight: 500;
+        }
+
+        .option-button:hover {
+            border-color: var(--accent-color);
+            background-color: var(--bg-color-tertiary);
+        }
+
+        .option-button.selected {
+            background-color: var(--accent-color);
+            color: white;
+            border-color: var(--accent-color);
+        }
+
+        .option-button.correct {
+            background-color: var(--success-color);
+            color: white;
+            border-color: var(--success-color);
+        }
+
+        .option-button.incorrect {
+            background-color: var(--error-color);
+            color: white;
+            border-color: var(--error-color);
+        }
+
+        .option-button:disabled {
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        /* =========================
+           FEEDBACK MESSAGE
+           ========================= */
+        .feedback-message {
+            margin-top: 1.5rem;
+            padding: 1.2rem;
+            border-radius: var(--border-radius-secondary);
+            font-style: italic;
+            animation: slideUp 0.5s ease;
+        }
+
+        .feedback-message.wrong {
+            background-color: rgba(239, 68, 68, 0.1);
+            border-left: 4px solid var(--error-color);
+            color: var(--error-color);
+        }
+
+        .feedback-message.correct {
+            background-color: rgba(16, 185, 129, 0.1);
+            border-left: 4px solid var(--success-color);
+            color: var(--success-color);
+        }
+
+        /* =========================
+           ACTION BUTTONS
+           ========================= */
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        button {
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: var(--border-radius-tertiary);
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-color);
+            color: white;
+            flex: 1;
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 8px 20px rgba(99, 102, 241, 0.4);
+        }
+
+        .btn-primary:active {
+            transform: scale(0.99);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-secondary {
+            background-color: var(--bg-color-secondary);
+            color: inherit;
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--bg-color-tertiary);
+        }
+
+        /* =========================
+           RESULTS SCREEN
+           ========================= */
+        .results-container {
+            text-align: center;
+            animation: scaleUp 0.8s ease;
+        }
+
+        .results-emoji {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+        }
+
+        .results-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .results-score {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            color: var(--accent-color);
+        }
+
+        .results-message {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: light-dark(hsl(240, 10%, 40%), hsl(0, 0%, 70%));
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .stat-card {
+            background-color: var(--bg-color-secondary);
+            padding: 1.5rem;
+            border-radius: var(--border-radius-secondary);
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent-color);
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: light-dark(hsl(240, 10%, 50%), hsl(0, 0%, 70%));
+            margin-top: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Loader -->
+    <div id="loader">
+        <div class="loader-text">🚀 Loading Programming Challenge...</div>
+        <div class="loader-quote">"Code is like humor. When you have to explain it, it's bad." — Cory House</div>
+    </div>
+
+    <!-- Main App -->
+    <div class="app-container" style="display: none;">
+        <!-- Header -->
+        <div class="header">
+            <h1>💻 Programming Language Quiz</h1>
+            <div class="header-subtitle">Master Python, C, and Java from basics to advanced!</div>
+        </div>
+
+        <!-- Container for dynamic content -->
+        <div id="mainContent"></div>
+    </div>
+
+    <script>
+        // Motivational quotes for wrong answers
+        const motivationalQuotes = [
+            "Don't worry! Every bug is a step towards mastery. Keep coding! 💪",
+            "Learning to code is a journey, not a destination. You're doing great! 🌟",
+            "Even senior developers were once beginners. Progress, not perfection! 🎯",
+            "Mistakes are proof that you are trying. Keep it up! ✨",
+            "The beautiful thing about learning is that no one can take it away from you. 📚",
+            "Code never lies, comments sometimes do. Keep learning! 🚀",
+            "You learn more from debugging than from coding. Don't let it stop you! 💡",
+            "Every expert developer was once a beginner. Stay consistent! 🌱",
+            "Believe in yourself and all that you code. Keep learning! ⭐",
+            "The only way to learn programming is by writing programs. You've got this! 🎨"
+        ];
+
+        // Quiz data organized by levels
+        const quizLevels = {
+            beginner: {
+                name: "Beginner",
+                icon: "🌱",
+                description: "Start your coding journey",
+                languages: "Python • C • Java",
+                questions: [
+                    {
+                        question: "In Python, which keyword is used to create a function?",
+                        options: ["function", "def", "func", "define"],
+                        correct: 1
+                    },
+                    {
+                        question: "What is the correct way to declare a variable in C?",
+                        options: ["var x = 10;", "int x = 10;", "x = 10;", "declare x = 10;"],
+                        correct: 1
+                    },
+                    {
+                        question: "In Java, which method is the entry point of a program?",
+                        options: ["start()", "main()", "run()", "begin()"],
+                        correct: 1
+                    },
+                    {
+                        question: "What does 'print()' do in Python?",
+                        options: ["Reads input", "Outputs text to console", "Creates a variable", "Ends the program"],
+                        correct: 1
+                    },
+                    {
+                        question: "Which symbol is used for single-line comments in C and Java?",
+                        options: ["#", "//", "/*", "--"],
+                        correct: 1
+                    },
+                    {
+                        question: "What is the output of: print(type(5)) in Python?",
+                        options: ["<class 'float'>", "<class 'int'>", "<class 'number'>", "5"],
+                        correct: 1
+                    },
+                    {
+                        question: "In Java, what is the correct syntax to output 'Hello World'?",
+                        options: ["print('Hello World');", "System.out.println('Hello World');", "Console.WriteLine('Hello World');", "echo 'Hello World';"],
+                        correct: 1
+                    },
+                    {
+                        question: "Which of these is NOT a valid variable name in Python?",
+                        options: ["_myvar", "myVar", "2myvar", "my_var"],
+                        correct: 2
+                    }
+                ]
+            },
+            intermediate: {
+                name: "Intermediate",
+                icon: "🌿",
+                description: "Build on your foundation",
+                languages: "Python • C • Java",
+                questions: [
+                    {
+                        question: "In Python, what does the 'self' keyword represent in a class?",
+                        options: ["The class itself", "The current instance", "A static variable", "The parent class"],
+                        correct: 1
+                    },
+                    {
+                        question: "What is the purpose of 'malloc()' in C?",
+                        options: ["Free memory", "Allocate memory dynamically", "Copy memory", "Compare memory"],
+                        correct: 1
+                    },
+                    {
+                        question: "Which keyword is used for inheritance in Java?",
+                        options: ["inherits", "extends", "implements", "derives"],
+                        correct: 1
+                    },
+                    {
+                        question: "What is a list comprehension in Python?",
+                        options: ["A type of loop", "A concise way to create lists", "A debugging tool", "A list method"],
+                        correct: 1
+                    },
+                    {
+                        question: "In C, what does 'ptr++' do if ptr is a pointer to int?",
+                        options: ["Increments the value by 1", "Moves pointer by sizeof(int) bytes", "Doubles the pointer", "Invalid operation"],
+                        correct: 1
+                    },
+                    {
+                        question: "What is method overloading in Java?",
+                        options: ["Calling methods recursively", "Multiple methods with same name but different parameters", "Overriding parent methods", "Loading methods dynamically"],
+                        correct: 1
+                    },
+                    {
+                        question: "In Python, what does the 'with' statement do?",
+                        options: ["Creates a loop", "Manages resources automatically", "Imports modules", "Defines a function"],
+                        correct: 1
+                    },
+                    {
+                        question: "What is the size of 'int' in C on most 32-bit systems?",
+                        options: ["2 bytes", "4 bytes", "8 bytes", "Depends on compiler"],
+                        correct: 1
+                    },
+                    {
+                        question: "Which collection in Java maintains insertion order?",
+                        options: ["HashSet", "TreeSet", "ArrayList", "HashMap"],
+                        correct: 2
+                    }
+                ]
+            },
+            advanced: {
+                name: "Advanced",
+                icon: "🌳",
+                description: "Challenge your expertise",
+                languages: "Python • C • Java",
+                questions: [
+                    {
+                        question: "What is the GIL in Python?",
+                        options: ["General Input Library", "Global Interpreter Lock", "Generic Interface Layer", "Garbage Iteration Loop"],
+                        correct: 1
+                    },
+                    {
+                        question: "In C, what does 'volatile' keyword indicate?",
+                        options: ["Variable can be optimized", "Variable can change unexpectedly", "Variable is constant", "Variable is temporary"],
+                        correct: 1
+                    },
+                    {
+                        question: "What is the purpose of Java's 'transient' keyword?",
+                        options: ["Make variable temporary", "Exclude field from serialization", "Mark as thread-safe", "Indicate short-lived object"],
+                        correct: 1
+                    },
+                    {
+                        question: "What are decorators in Python?",
+                        options: ["Design patterns", "Functions that modify other functions", "Special comments", "Type annotations"],
+                        correct: 1
+                    },
+                    {
+                        question: "What does 'realloc()' do in C?",
+                        options: ["Allocates new memory", "Resizes previously allocated memory", "Frees memory", "Copies memory"],
+                        correct: 1
+                    },
+                    {
+                        question: "What is the diamond problem in Java?",
+                        options: ["Memory leak pattern", "Multiple inheritance ambiguity", "Exception handling issue", "Threading problem"],
+                        correct: 1
+                    },
+                    {
+                        question: "In Python, what is the difference between '__str__' and '__repr__'?",
+                        options: ["No difference", "__str__ for users, __repr__ for developers", "One is for printing, other for strings", "They're synonyms"],
+                        correct: 1
+                    },
+                    {
+                        question: "What is a dangling pointer in C?",
+                        options: ["Null pointer", "Pointer to freed memory", "Uninitialized pointer", "Pointer to stack"],
+                        correct: 1
+                    },
+                    {
+                        question: "What does the 'final' keyword mean for a variable in Java?",
+                        options: ["Last variable in class", "Cannot be reassigned", "Must be initialized", "Thread-safe"],
+                        correct: 1
+                    },
+                    {
+                        question: "What is monkey patching in Python?",
+                        options: ["Debugging technique", "Modifying code at runtime", "Error handling", "Memory optimization"],
+                        correct: 1
+                    }
+                ]
+            },
+            master: {
+                name: "Master",
+                icon: "🏆",
+                description: "Prove your mastery",
+                languages: "Python • C • Java",
+                questions: [
+                    {
+                        question: "What is the time complexity of CPython's dict lookup?",
+                        options: ["O(1) average case", "O(log n)", "O(n)", "O(1) worst case"],
+                        correct: 0
+                    },
+                    {
+                        question: "In C, what does 'restrict' keyword tell the compiler?",
+                        options: ["Limit variable scope", "Pointer is only way to access object", "Prevent optimization", "Make variable constant"],
+                        correct: 1
+                    },
+                    {
+                        question: "What is the Java Memory Model's happens-before relationship?",
+                        options: ["Execution order guarantee", "Memory allocation order", "Thread priority", "Garbage collection sequence"],
+                        correct: 0
+                    },
+                    {
+                        question: "How does Python implement closures?",
+                        options: ["Using stack frames", "Via LEGB rule and cell objects", "Through global scope", "With decorators"],
+                        correct: 1
+                    },
+                    {
+                        question: "What is undefined behavior when dereferencing (void*)0 in C?",
+                        options: ["Returns 0", "Segmentation fault", "Undefined - could be anything", "Compiler error"],
+                        correct: 2
+                    },
+                    {
+                        question: "What does Java's 'invokedynamic' bytecode instruction do?",
+                        options: ["Call methods dynamically", "Support dynamic language features", "Load classes at runtime", "Create dynamic proxies"],
+                        correct: 1
+                    },
+                    {
+                        question: "What is the descriptor protocol in Python?",
+                        options: ["File handling protocol", "Attribute access control mechanism", "Network protocol", "Type checking system"],
+                        correct: 1
+                    },
+                    {
+                        question: "In C, what is strict aliasing?",
+                        options: ["Strong typing", "Rule about pointer type casting", "Memory alignment requirement", "Variable naming convention"],
+                        correct: 1
+                    },
+                    {
+                        question: "What is the purpose of Java's 'StampedLock'?",
+                        options: ["Time-stamping", "Optimistic reading with version checking", "Preventing deadlocks", "Logging lock acquisition"],
+                        correct: 1
+                    },
+                    {
+                        question: "How does Python's 'asyncio' achieve concurrency?",
+                        options: ["Multiple threads", "Event loop with coroutines", "Multiple processes", "Parallel execution"],
+                        correct: 1
+                    }
+                ]
+            }
+        };
+
+        let currentLevel = null;
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let selectedAnswer = null;
+        let answered = false;
+
+        // Initialize app
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loader').style.animation = 'fadeIn 0.5s ease-in-out reverse';
+                setTimeout(() => {
+                    document.getElementById('loader').style.display = 'none';
+                    document.querySelector('.app-container').style.display = 'flex';
+                    showLevelSelection();
+                }, 500);
+            }, 2000);
+        });
+
+        // Show level selection screen
+        function showLevelSelection() {
+            const content = document.getElementById('mainContent');
+            content.innerHTML = `
+                <div class="level-selection">
+                    <h2 style="text-align: center; font-size: 2rem; margin-bottom: 1rem;">Choose Your Level</h2>
+                    <p style="text-align: center; color: light-dark(hsl(240, 10%, 50%), hsl(0, 0%, 70%)); margin-bottom: 2rem;">
+                        Select a difficulty level to test your programming knowledge
+                    </p>
+                    <div class="level-grid">
+                        ${Object.keys(quizLevels).map(levelKey => {
+                            const level = quizLevels[levelKey];
+                            return `
+                                <div class="level-card" onclick="startLevel('${levelKey}')">
+                                    <div class="level-icon">${level.icon}</div>
+                                    <div class="level-name">${level.name}</div>
+                                    <div class="level-description">${level.description}</div>
+                                    <div class="level-languages">${level.languages}</div>
+                                    <div style="margin-top: 1rem; font-size: 0.85rem; color: var(--accent-color);">
+                                        ${level.questions.length} questions
+                                    </div>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        // Start a specific level
+        function startLevel(levelKey) {
+            currentLevel = levelKey;
+            currentQuestionIndex = 0;
+            score = 0;
+            showQuestion();
+        }
+
+        // Update progress bar
+        function updateProgress() {
+            const level = quizLevels[currentLevel];
+            const progress = (currentQuestionIndex / level.questions.length) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+            document.getElementById('progressText').textContent = `${currentQuestionIndex} / ${level.questions.length}`;
+        }
+
+        // Show current question
+        function showQuestion() {
+            const level = quizLevels[currentLevel];
+            
+            if (currentQuestionIndex >= level.questions.length) {
+                showResults();
+                return;
+            }
+
+            answered = false;
+            selectedAnswer = null;
+            const q = level.questions[currentQuestionIndex];
+            const content = document.getElementById('mainContent');
+            
+            content.innerHTML = `
+                <div class="progress-section">
+                    <div class="progress-header">
+                        <span class="level-badge">${level.icon} ${level.name}</span>
+                        <span id="progressText">0 / ${level.questions.length}</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+                    </div>
+                </div>
+                
+                <div class="quiz-card">
+                    <div class="question-number">Question ${currentQuestionIndex + 1} of ${level.questions.length}</div>
+                    <div class="question-text">${q.question}</div>
+                    <div class="options-grid">
+                        ${q.options.map((option, index) => `
+                            <button class="option-button" onclick="selectAnswer(${index})" id="option${index}">
+                                ${option}
+                            </button>
+                        `).join('')}
+                    </div>
+                    <div id="feedbackContainer"></div>
+                    <div class="action-buttons">
+                        <button class="btn-secondary" onclick="showLevelSelection()">
+                            ← Back to Levels
+                        </button>
+                        <button class="btn-primary" onclick="submitAnswer()" id="submitBtn" disabled>
+                            Submit Answer
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            updateProgress();
+        }
+
+        // Select an answer
+        function selectAnswer(index) {
+            if (answered) return;
+            
+            selectedAnswer = index;
+            
+            document.querySelectorAll('.option-button').forEach(btn => {
+                btn.classList.remove('selected');
+            });
+            
+            document.getElementById(`option${index}`).classList.add('selected');
+            document.getElementById('submitBtn').disabled = false;
+        }
+
+        // Submit answer
+        function submitAnswer() {
+            if (answered || selectedAnswer === null) return;
+            
+            answered = true;
+            const level = quizLevels[currentLevel];
+            const q = level.questions[currentQuestionIndex];
+            const isCorrect = selectedAnswer === q.correct;
+            
+            if (isCorrect) {
+                score++;
+                document.getElementById(`option${selectedAnswer}`).classList.add('correct');
+                document.getElementById('feedbackContainer').innerHTML = `
+                    <div class="feedback-message correct">
+                        ✅ Excellent! That's correct!
+                    </div>
+                `;
+            } else {
+                document.getElementById(`option${selectedAnswer}`).classList.add('incorrect');
+                document.getElementById(`option${q.correct}`).classList.add('correct');
+                const randomQuote = motivationalQuotes[Math.floor(Math.random() * motivationalQuotes.length)];
+                document.getElementById('feedbackContainer').innerHTML = `
+                    <div class="feedback-message wrong">
+                        ❌ ${randomQuote}
+                    </div>
+                `;
+            }
+            
+            // Disable all buttons
+            document.querySelectorAll('.option-button').forEach(btn => {
+                btn.disabled = true;
+            });
+            
+            // Change submit button to next
+            document.getElementById('submitBtn').textContent = currentQuestionIndex < level.questions.length - 1 ? 'Next Question →' : 'See Results →';
+            document.getElementById('submitBtn').onclick = () => {
+                currentQuestionIndex++;
+                showQuestion();
+            };
+        }
+
+        // Show results
+        function showResults() {
+            const level = quizLevels[currentLevel];
+            const percentage = Math.round((score / level.questions.length) * 100);
+            let emoji = '🎉';
+            let title = 'Amazing!';
+            let message = "You're a programming champion!";
+            let nextLevel = '';
+            
+            if (percentage < 40) {
+                emoji = '💪';
+                title = 'Keep Practicing!';
+                message = "Every expert developer was once a beginner. Keep coding and you'll improve!";
+            } else if (percentage < 60) {
+                emoji = '👏';
+                title = 'Good Effort!';
+                message = "You're making progress! Review the concepts and try again.";
+            } else if (percentage < 80) {
+                emoji = '🌟';
+                title = 'Well Done!';
+                message = "Great job! You're mastering this level!";
+            } else if (percentage < 100) {
+                emoji = '🏅';
+                title = 'Excellent!';
+                message = "Outstanding performance! You're almost perfect!";
+                if (currentLevel !== 'master') {
+                    nextLevel = getNextLevel(currentLevel);
+                }
+            } else {
+                emoji = '🏆';
+                title = 'Perfect Score!';
+                message = "Absolutely flawless! You've mastered this level!";
+                if (currentLevel !== 'master') {
+                    nextLevel = getNextLevel(currentLevel);
+                }
+            }
+            
+            const content = document.getElementById('mainContent');
+            content.innerHTML = `
+                <div class="quiz-card results-container">
+                    <div class="results-emoji">${emoji}</div>
+                    <div class="results-title">${title}</div>
+                    <div class="results-score">${percentage}%</div>
+                    <div class="results-message">${message}</div>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-value">${score}</div>
+                            <div class="stat-label">Correct</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value">${level.questions.length - score}</div>
+                            <div class="stat-label">Incorrect</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value">${level.questions.length}</div>
+                            <div class="stat-label">Total</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value">${level.icon}</div>
+                            <div class="stat-label">${level.name}</div>
+                        </div>
+                    </div>
+                    
+                    ${nextLevel ? `
+                        <div style="background: linear-gradient(135deg, var(--accent-color), #8b5cf6); color: white; padding: 1.5rem; border-radius: var(--border-radius-secondary); margin: 2rem 0;">
+                            <h3 style="margin-bottom: 0.5rem;">🎯 Ready for the next challenge?</h3>
+                            <p style="opacity: 0.9; margin-bottom: 1rem;">You've proven yourself at this level. Time to level up!</p>
+                            <button class="btn-primary" onclick="startLevel('${nextLevel}')" style="background: white; color: var(--accent-color);">
+                                Start ${quizLevels[nextLevel].name} Level ${quizLevels[nextLevel].icon}
+                            </button>
+                        </div>
+                    ` : ''}
+                    
+                    <div class="action-buttons">
+                        <button class="btn-secondary" onclick="showLevelSelection()">
+                            ← All Levels
+                        </button>
+                        <button class="btn-primary" onclick="startLevel('${currentLevel}')">
+                            🔄 Retry ${level.name}
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Get next level
+        function getNextLevel(current) {
+            const levels = ['beginner', 'intermediate', 'advanced', 'master'];
+            const currentIndex = levels.indexOf(current);
+            if (currentIndex < levels.length - 1) {
+                return levels[currentIndex + 1];
+            }
+            return null;
+        }
+    </script>
+</body>
 </html>
