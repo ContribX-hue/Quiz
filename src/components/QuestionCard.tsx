@@ -10,6 +10,7 @@ interface QuestionCardProps {
   onAnswer: (answers: number[]) => void;
   showResult: boolean;
   isCorrect: boolean;
+  timeLeft: number; // ⬅ new prop for timer
 }
 
 export function QuestionCard({
@@ -19,7 +20,8 @@ export function QuestionCard({
   level,
   onAnswer,
   showResult,
-  isCorrect
+  isCorrect,
+  timeLeft, // ⬅ receive timer
 }: QuestionCardProps) {
   const [selectedAnswers, setSelectedAnswers] = useState<number[]>([]);
   const [submitted, setSubmitted] = useState(false);
@@ -89,10 +91,22 @@ export function QuestionCard({
           </span>
         </div>
         
+        {/* Question Progress Bar */}
         <div className="w-full bg-gray-200 rounded-full h-2 mb-4">
           <div
             className="h-2 bg-blue-500 rounded-full transition-all duration-300"
             style={{ width: `${(questionNumber / totalQuestions) * 100}%` }}
+          />
+        </div>
+
+        {/* Step 6: Timer Display */}
+        <div className="text-lg font-bold text-red-500 mb-2">
+          Time Left: {timeLeft}s
+        </div>
+        <div className="w-full bg-gray-300 rounded-full h-2 mb-4">
+          <div
+            className="h-2 bg-red-500 rounded-full transition-all duration-500"
+            style={{ width: `${(timeLeft / 30) * 100}%` }}
           />
         </div>
       </div>
