@@ -28,13 +28,32 @@ export function Quiz({
   const [isCorrect, setIsCorrect] = useState(false);
   const [showResetDialog, setShowResetDialog] = useState(false);
   const [showScoreboard, setShowScoreboard] = useState(false);
+  const [timeLeft, setTimeLeft] = useState(30); // 30 seconds per question
 
   const questions = questionData[level as keyof typeof questionData];
   const currentQuestion = questions[currentQuestionIndex];
 
-  // Only reset currentQuestionIndex when the level changes
+  // Timer effect
+  useEffect(() => {
+    if (showResult) return; // pause timer when question is answered
+
+    const timer = setInterval(() => {
+      setTimeLeft(prev => {
+        if (prev <= 1) {
+          handleNextQuestion();
+          return 30; // reset for next question
+        }
+        return prev - 1;
+      });
+    }, 1000);
+
+    return () => clearInterval(timer);
+  }, [currentQuestionIndex, showResult]);
+
+  // Reset question index when level changes
   useEffect(() => {
     setCurrentQuestionIndex(0);
+    setTimeLeft(30);
   }, [level]);
 
   const handleAnswer = (answers: number[]) => {
@@ -42,20 +61,13 @@ export function Quiz({
     setIsCorrect(correct);
     setShowResult(true);
 
-    // Update progress - track both correct and incorrect answers
     const updatedLevelProgress = { ...progress.levelProgress };
     if (!updatedLevelProgress[level]) {
-      updatedLevelProgress[level] = [false, false, false, false, false];
+      updatedLevelProgress[level] = Array(questions.length).fill(false);
     }
     updatedLevelProgress[level][currentQuestionIndex] = correct;
-    
-    // Remove the 3 correct answers requirement logic
-    // (Delete all code that checks for hasMinimumScore or requires 3 correct answers)
-    // Only check if all questions are answered for level completion
-    const allQuestionsAnswered = updatedLevelProgress[level].every((answer, index) => 
-      index < questions.length ? answer !== undefined : true
-    );
-    
+
+    const allQuestionsAnswered = updatedLevelProgress[level].every(answer => answer !== undefined);
     let completedLevels = [...progress.completedLevels];
     if (allQuestionsAnswered && !completedLevels.includes(level)) {
       completedLevels.push(level);
@@ -66,25 +78,22 @@ export function Quiz({
       completedLevels
     });
 
-    // Show scoreboard if all questions are answered
     if (currentQuestionIndex === questions.length - 1 && allQuestionsAnswered) {
-      setTimeout(() => {
-        setShowScoreboard(true);
-      }, 800);
+      setTimeout(() => setShowScoreboard(true), 800);
     }
-    // (No auto-advance or hasMinimumScore logic)
   };
 
   const handleNextQuestion = () => {
-    // Allow progression to next question regardless of correctness
     if (currentQuestionIndex < questions.length - 1) {
       setCurrentQuestionIndex(currentQuestionIndex + 1);
       setShowResult(false);
       setIsCorrect(false);
+      setTimeLeft(30);
     }
   };
+
   const correctAnswers = progress.levelProgress[level].filter(Boolean).length;
-  const totalAnswered = progress.levelProgress[level] ? progress.levelProgress[level].length : 0;
+  const totalAnswered = progress.levelProgress[level]?.length ?? 0;
   const progressPercentage = (correctAnswers / questions.length) * 100;
 
   return (
@@ -141,6 +150,7 @@ export function Quiz({
           onAnswer={handleAnswer}
           showResult={showResult}
           isCorrect={isCorrect}
+          timeLeft={timeLeft} // ⬅ Pass timer prop
         />
 
         {/* Navigation */}
@@ -155,6 +165,7 @@ export function Quiz({
             </button>
           </div>
         )}
+
         {/* Scoreboard Modal */}
         {showScoreboard && (
           <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
@@ -170,7 +181,6 @@ export function Quiz({
                   onClick={() => {
                     setShowScoreboard(false);
                     onBackToDashboard();
-                    // Always call onLevelComplete when user leaves the scoreboard
                     onLevelComplete();
                   }}
                   className="w-full bg-blue-600 text-white py-3 px-6 rounded-lg font-semibold hover:bg-blue-700 transition-colors"
