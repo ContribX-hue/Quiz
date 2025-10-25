@@ -25,6 +25,10 @@ export interface UserProgress {
   };
   completedLevels: string[];
   totalScore: number;
+  // number of consecutive days (or sessions) the user has played
+  streak?: number;
+  // achievement badges earned by the user
+  badges?: string[];
 }
 
 export interface QuizState {

@@ -78,3 +78,66 @@
 	padding-top: 4rem; /* keep content below navbar */
 }
 
+/* Card & badge micro-animations */
+.card-animate {
+	transform: translateY(0);
+	transition: transform 220ms cubic-bezier(.2,.9,.3,1), box-shadow 220ms ease;
+}
+.card-animate:hover {
+	transform: translateY(-6px);
+	box-shadow: 0 12px 30px rgba(2,6,23,0.45);
+}
+
+.badge {
+	width: 28px;
+	height: 28px;
+	border-radius: 8px;
+	background: linear-gradient(135deg,#F59E0B,#F97316);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	color: white;
+	font-weight: 700;
+	box-shadow: 0 6px 18px rgba(15,23,42,0.45);
+	transition: transform 240ms ease, box-shadow 240ms ease;
+}
+.badge:hover { transform: translateY(-3px) scale(1.04); }
+
+.badge-md {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 8px 10px;
+	background: linear-gradient(90deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+	border-radius: 12px;
+	border: 1px solid rgba(255,255,255,0.06);
+	box-shadow: 0 6px 20px rgba(2,6,23,0.35);
+}
+.badge-icon {
+	width: 32px;
+	height: 32px;
+	border-radius: 8px;
+	background: linear-gradient(135deg,#60A5FA,#34D399);
+	display:inline-flex; align-items:center; justify-content:center; color: #fff; font-weight:700;
+}
+
+/* Buttons and interactive elements */
+.btn-soft {
+	background: rgba(255,255,255,0.06);
+	padding: 0.5rem 0.75rem;
+	border-radius: 10px;
+	transition: transform 160ms ease, background 160ms ease;
+}
+.btn-soft:hover { transform: translateY(-3px); background: rgba(255,255,255,0.09); }
+
+/* Join Game styles */
+.join-panel { /* container for join game UI - uses existing frosted-panel styles */ }
+.pin-input { min-width: 220px; }
+.pin-input input { width: 120px; }
+
+@media (max-width: 640px) {
+	.pin-input { min-width: 140px; }
+	.pin-input input { width: 90px; }
+}
+
+

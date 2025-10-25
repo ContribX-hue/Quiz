@@ -1,6 +1,7 @@
 import React from 'react';
 import ProgressGraph from './ProgressGraph';
 import UserCard from './UserCard';
+import Badges from './Badges';
 import { Lock, CheckCircle, PlayCircle, Trophy } from 'lucide-react';
 import { UserProgress } from '../types';
 
@@ -57,7 +58,7 @@ export function Dashboard({ progress, onLevelSelect }: DashboardProps) {
                 const colors = colorClasses[level.color] || colorClasses.green;
                 const Icon = level.icon;
                 return (
-                  <article key={level.id} className={`${colors.bg} ${colors.border} border-2 rounded-xl p-6 transition-all duration-200 ${unlocked ? 'hover:shadow-lg cursor-pointer' : 'opacity-60'} ${current ? 'ring-2 ring-blue-500' : ''}`} onClick={() => unlocked && onLevelSelect(level.id)}>
+                  <article key={level.id} className={`card-animate ${colors.bg} ${colors.border} border-2 rounded-xl p-6 transition-all duration-200 ${unlocked ? 'hover:shadow-lg cursor-pointer' : 'opacity-60'} ${current ? 'ring-2 ring-blue-500' : ''}`} onClick={() => unlocked && onLevelSelect(level.id)}>
                     <div className="flex items-start justify-between mb-4">
                       <div className="flex items-center space-x-3">
                         <Icon className={`w-8 h-8 ${colors.text}`} />
@@ -100,6 +101,7 @@ export function Dashboard({ progress, onLevelSelect }: DashboardProps) {
               <div className="text-sm text-white/80">Levels completed: {progress.completedLevels.length}</div>
               <div className="text-sm text-white/80">Total score: {progress.totalScore}</div>
             </div>
+            <Badges badges={progress.badges} />
           </aside>
         </div>
       </div>

@@ -7,9 +7,11 @@ interface NavbarProps {
   showProgress: boolean;
   setShowProgress: (v: boolean) => void;
   completedCount: number;
+  showJoin?: boolean;
+  setShowJoin?: (v: boolean) => void;
 }
 
-export function Navbar({ ecoMode, setEcoMode, showProgress, setShowProgress, completedCount }: NavbarProps) {
+export function Navbar({ ecoMode, setEcoMode, showProgress, setShowProgress, completedCount, showJoin = false, setShowJoin }: NavbarProps) {
   return (
     <nav className="w-full z-30">
       <div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
@@ -19,9 +21,10 @@ export function Navbar({ ecoMode, setEcoMode, showProgress, setShowProgress, com
           </div>
           <div className="text-white font-bold text-lg">Quiz-x</div>
           <div className="hidden md:flex items-center space-x-4 ml-6 text-white/90">
-            <a className="hover:underline" href="#dashboard">Dashboard</a>
-            <a className="hover:underline" href="#quiz">Quiz</a>
-            <a className="hover:underline" href="#results">Results</a>
+            <a className="hover:underline" href="#home">Home</a>
+            <button onClick={() => setShowJoin && setShowJoin(!showJoin)} className="hover:underline bg-transparent">Join Game</button>
+            <a className="hover:underline" href="#leaderboard">Leaderboard</a>
+            <a className="hover:underline" href="#profile">Profile</a>
           </div>
         </div>
 

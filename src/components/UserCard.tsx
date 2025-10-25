@@ -9,6 +9,8 @@ export function UserCard({ progress }: Props) {
   const initials = progress.username.split(' ').map(s => s[0]).join('').slice(0,2).toUpperCase();
   const completed = progress.completedLevels.length;
   const score = progress.totalScore ?? 0;
+  const streak = progress.streak ?? 0;
+  const badges = progress.badges ?? [];
 
   return (
     <div className="bg-white/6 frosted-panel rounded-xl p-4 text-white">
@@ -34,6 +36,26 @@ export function UserCard({ progress }: Props) {
           <div className="text-xl font-bold capitalize">{progress.currentLevel}</div>
         </div>
       </div>
+
+        <div className="mt-4 flex items-center justify-between">
+          <div className="flex items-center space-x-3">
+            <div className="text-sm text-white/80">🔥 Streak</div>
+            <div className="text-lg font-bold text-amber-400">{streak}</div>
+          </div>
+
+          <div className="flex items-center space-x-2">
+            <div className="text-sm text-white/80">Badges</div>
+            <div className="flex items-center space-x-2">
+              {badges.length === 0 ? (
+                <div className="text-sm text-white/60">—</div>
+              ) : (
+                badges.slice(0,3).map((b) => (
+                  <div key={b} className="badge" title={b}>{b.charAt(0).toUpperCase()}</div>
+                ))
+              )}
+            </div>
+          </div>
+        </div>
 
       <div className="mt-4 text-sm text-white/80">
         <div className="font-semibold mb-1">Recent activity</div>

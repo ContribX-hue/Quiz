@@ -55,6 +55,9 @@ export function useQuizProgress() {
       },
       completedLevels: [],
       totalScore: 0
+      ,
+      streak: 0,
+      badges: []
     };
     setProgress(newProgress);
     return newProgress;
