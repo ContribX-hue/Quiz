@@ -53,6 +53,21 @@ export function ResultsModal({ score, username, onRestart, onBackToDashboard }: 
             <p className="text-gray-600">
               {message.split(' - ')[1]}
             </p>
+            {score >= 90 && (
+              <div className="mt-3 text-yellow-600 font-semibold text-center">
+                🌟 Outstanding! You're a quiz champion! 🏆
+              </div>
+            )}
+            {score >= 80 && score < 90 && (
+              <div className="mt-3 text-blue-600 font-semibold text-center">
+                💪 Excellent performance! Keep shining! ✨
+              </div>
+            )}
+            {score >= 70 && score < 80 && (
+              <div className="mt-3 text-green-600 font-semibold text-center">
+                🎯 Great job! You're doing amazing! 🚀
+              </div>
+            )}
           </div>
 
           {/* Special Achievement */}

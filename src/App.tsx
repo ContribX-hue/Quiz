@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { LandingPage } from './components/LandingPage';
 import { UsernameModal } from './components/UsernameModal';
 import { Dashboard } from './components/Dashboard';
 import { Quiz } from './components/Quiz';
@@ -6,10 +7,10 @@ import { ResultsModal } from './components/ResultsModal';
 import { useQuizProgress } from './hooks/useLocalStorage';
 import { calculateScore, getNextLevel } from './utils/validation';
 
-type AppState = 'username' | 'dashboard' | 'quiz' | 'results';
+type AppState = 'landing' | 'username' | 'dashboard' | 'quiz' | 'results';
 
 function App() {
-  const [appState, setAppState] = useState<AppState>('username');
+  const [appState, setAppState] = useState<AppState>('landing');
   const [currentLevel, setCurrentLevel] = useState<string>('beginner');
   const { progress, updateProgress, resetProgress, initializeProgress } = useQuizProgress();
 
@@ -77,7 +78,11 @@ function App() {
     setAppState('username');
   };
 
-  if (!progress && appState !== 'username') {
+  const handleStartFromLanding = () => {
+    setAppState('username');
+  };
+
+  if (!progress && appState !== 'username' && appState !== 'landing') {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
         <div className="text-center">
@@ -90,6 +95,10 @@ function App() {
 
   return (
     <div className="min-h-screen bg-gray-50">
+      {appState === 'landing' && (
+        <LandingPage onStart={handleStartFromLanding} />
+      )}
+
       {appState === 'username' && (
         <UsernameModal onSubmit={handleUsernameSubmit} />
       )}

@@ -1,6 +1,24 @@
 import React, { useState, useEffect } from 'react';
-import { CheckCircle, XCircle, Info } from 'lucide-react';
+import { CheckCircle, XCircle, Info, Sparkles } from 'lucide-react';
 import { Question } from '../types';
+
+const motivatingQuotes = [
+  "Great job! You're on fire! 🔥",
+  "Excellent work! Keep it up! 🌟",
+  "Awesome! You're crushing this! 💪",
+  "Fantastic! You're a star! ⭐",
+  "Brilliant! Your knowledge is shining! ✨",
+  "Superb! You're unstoppable! 🚀",
+  "Outstanding! You're a genius! 🧠",
+  "Amazing! You're doing incredible! 🎉",
+  "Perfect! You're a champion! 🥇",
+  "Wonderful! Keep shining! 🌈",
+  "Impressive! You're amazing! 😎",
+  "Terrific! You're a champion! 🥇",
+  "Splendid! You're fantastic! 🎊",
+  "Marvelous! You're extraordinary! 🌟",
+  "Fabulous! You're brilliant! 💡"
+];
 
 interface QuestionCardProps {
   question: Question;
@@ -35,7 +53,7 @@ export function QuestionCard({
     if (question.type === 'single') {
       setSelectedAnswers([optionIndex]);
     } else {
-      setSelectedAnswers(prev => 
+      setSelectedAnswers(prev =>
         prev.includes(optionIndex)
           ? prev.filter(i => i !== optionIndex)
           : [...prev, optionIndex]
@@ -51,7 +69,7 @@ export function QuestionCard({
 
   const getOptionClassName = (optionIndex: number) => {
     const baseClasses = "flex items-center p-4 border-2 rounded-lg cursor-pointer transition-all duration-200";
-    
+
     if (!submitted) {
       return `${baseClasses} ${
         selectedAnswers.includes(optionIndex)
@@ -66,7 +84,7 @@ export function QuestionCard({
     } else if (selectedAnswers.includes(optionIndex)) {
       return `${baseClasses} border-red-500 bg-red-50`;
     }
-    
+
     return `${baseClasses} border-gray-200 bg-gray-50 opacity-60`;
   };
 
@@ -88,7 +106,7 @@ export function QuestionCard({
             Question {questionNumber} of {totalQuestions}
           </span>
         </div>
-        
+
         <div className="w-full bg-gray-200 rounded-full h-2 mb-4">
           <div
             className="h-2 bg-blue-500 rounded-full transition-all duration-300"
@@ -108,7 +126,7 @@ export function QuestionCard({
             )}
           </div>
         </div>
-        
+
         <h2 className="text-xl font-semibold text-gray-800 leading-relaxed">
           {question.text}
         </h2>
@@ -173,18 +191,34 @@ export function QuestionCard({
       ) : (
         <div className="space-y-4">
           <div className={`p-4 rounded-lg flex items-center space-x-3 ${
-            isCorrect ? 'bg-blue-50 border border-blue-200' : 'bg-red-50 border border-red-200'
+            isCorrect ? 'bg-green-50 border border-green-200' : 'bg-red-50 border border-red-200'
           }`}>
             {isCorrect ? (
-              <CheckCircle className="w-6 h-6 text-blue-600" />
+              <div className="flex items-center space-x-3">
+                <CheckCircle className="w-6 h-6 text-green-600" />
+                <div>
+                  <span className="font-semibold text-green-800">Correct!</span>
+                  <div className="flex items-center space-x-2 mt-1">
+                    <Sparkles className="w-4 h-4 text-yellow-500" />
+                    <span className="text-sm text-green-700 font-medium">
+                      {motivatingQuotes[Math.floor(Math.random() * motivatingQuotes.length)]}
+                    </span>
+                  </div>
+                </div>
+              </div>
             ) : (
-              <XCircle className="w-6 h-6 text-red-600" />
+              <div className="flex items-center space-x-3">
+                <XCircle className="w-6 h-6 text-red-600" />
+                <div>
+                  <span className="font-semibold text-red-800">Incorrect</span>
+                  <div className="text-sm text-red-700 mt-1">
+                    Don't worry! Learning is a journey. Keep going! 💪
+                  </div>
+                </div>
+              </div>
             )}
-            <span className={`font-semibold ${isCorrect ? 'text-blue-800' : 'text-red-800'}`}>
-              {isCorrect ? 'Correct!' : 'Incorrect'}
-            </span>
           </div>
-          
+
           {question.explanation && (
             <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
               <p className="text-blue-800">{question.explanation}</p>

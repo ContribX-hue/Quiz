@@ -164,6 +164,16 @@ export function Quiz({
               <div className="text-gray-600 mb-6">Correct Answers</div>
               <div className="mb-6">
                 <span className="text-lg font-semibold">{progress.username}</span>, you scored <span className="font-bold">{correctAnswers}</span> out of <span className="font-bold">{questions.length}</span> in the <span className="capitalize">{level}</span> level.
+                {correctAnswers === questions.length && (
+                  <div className="mt-2 text-green-600 font-semibold">
+                    🎉 Perfect score! You're amazing! 🌟
+                  </div>
+                )}
+                {correctAnswers >= questions.length * 0.8 && correctAnswers < questions.length && (
+                  <div className="mt-2 text-blue-600 font-semibold">
+                    🏆 Excellent work! Keep it up! 💪
+                  </div>
+                )}
               </div>
               <div className="flex flex-col space-y-3">
                 <button

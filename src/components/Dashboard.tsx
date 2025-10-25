@@ -116,6 +116,11 @@ export function Dashboard({ progress, onLevelSelect }: DashboardProps) {
         <div className="text-center mb-8">
           <h1 className="text-3xl font-bold text-gray-800 mb-2">Progressive Quiz Dashboard</h1>
           <p className="text-gray-600">Welcome back, <span className="font-semibold">{progress.username}</span>!</p>
+          {progress.completedLevels.length > 0 && (
+            <div className="mt-3 text-green-600 font-semibold">
+              🎉 You've completed {progress.completedLevels.length} level{progress.completedLevels.length > 1 ? 's' : ''}! Keep up the great work! 🌟
+            </div>
+          )}
         </div>
 
         <div className="grid md:grid-cols-2 gap-6">
